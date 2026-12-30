@@ -209,9 +209,11 @@ function installChatHook() {
 
     chatfield = findChatField(newFrag);
 
-    // Clean Up/Down history navigation returning raw (unformatted) messages
-    newFrag.update(run(function() {
-        if (!newFrag.shown() || !chatfield) return;
+    // Clean Up/Down history navigation returning raw (unformatted) messages.
+    // IMPORTANT: Do NOT call newFrag.update(...), because Arc's Element.update()
+    // replaces ChatFragment's own update listener (which handles Enter/Tab/scroll).
+    Events.run(Trigger.update, run(function() {
+        if (Vars.ui.chatfrag !== newFrag || !newFrag.shown() || !chatfield) return;
 
         if (Core.input.keyTap(Binding.chatHistoryPrev) && histPos < rawHistory.length - 1) {
             if (histPos === 0) {
