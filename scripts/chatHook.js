@@ -40,6 +40,15 @@ function tryFormatIcons(message) {
     return message;
 }
 
+function isDigitsOnly(s) {
+    if (!s || s.length === 0) return false;
+    for (var i = 0; i < s.length; i++) {
+        var c = s.charCodeAt(i);
+        if (c < 48 || c > 57) return false;
+    }
+    return true;
+}
+
 // Replicates vanilla ChatFragment.checkPing(x,y [text]) for v8+ without breaking v7 (build 146)
 function tryCheckPing(message) {
     try {
@@ -57,7 +66,7 @@ function tryCheckPing(message) {
 
         var xStr = message.substring(0, comma).trim();
         var yStr = message.substring(comma + 1 + (extra ? 1 : 0), space).trim();
-        if (!/^\d+$/.test(xStr) || !/^\d+$/.test(yStr)) return;
+        if (!isDigitsOnly(xStr) || !isDigitsOnly(yStr)) return;
 
         var x = parseInt(xStr, 10);
         var y = parseInt(yStr, 10);
@@ -148,7 +157,7 @@ function installChatHook() {
 
             if (!self.shown()) {
                 if (Vars.mobile) {
-                    var textInput = new Input.TextInput();
+                    var textInput = new Packages.arc.Input.TextInput();
                     textInput.maxLength = Vars.maxTextLength;
                     textInput.accepted = cons(function(text) {
                         var modePrefix = chatfield ? detectModePrefix(String(chatfield.getText())) : "";

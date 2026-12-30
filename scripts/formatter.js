@@ -14,9 +14,18 @@ function clampByte(n) {
     return r;
 }
 
+function isHexCharCode(code) {
+    return (
+        (code >= 48 && code <= 57) ||  // '0'-'9'
+        (code >= 65 && code <= 70) ||  // 'A'-'F'
+        (code >= 97 && code <= 102)    // 'a'-'f'
+    );
+}
+
 /**
  * Normalizes a hex string (#RGB, RGB, #RRGGBB, RRGGBB, #RRGGBBAA) into
  * uppercase 6-char RRGGBB. Returns null if invalid.
+ * Uses a char-code loop instead of RegExp to avoid Rhino NativeRegExp bytecode bugs.
  */
 function normalizeHex(input) {
     if (input === null || input === undefined) return null;
@@ -33,7 +42,9 @@ function normalizeHex(input) {
             s.charAt(2) + s.charAt(2);
     }
     if (s.length !== 6) return null;
-    if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+    for (var i = 0; i < 6; i++) {
+        if (!isHexCharCode(s.charCodeAt(i))) return null;
+    }
     return s.toUpperCase();
 }
 

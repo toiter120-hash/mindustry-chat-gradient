@@ -387,12 +387,19 @@ function registerSettingsCategory() {
                     var previewLbl = box.add("").left().wrap().growX().padTop(4).padBottom(8).get();
                     box.row();
 
+                    var lastPreviewKey = null;
                     function updateMiniPreview() {
                         var cfg = storage.getConfig();
                         var sample = storage.getPreviewSample();
                         if (!sample || sample.trim().length === 0) {
                             sample = tr("cg.previewDefault", "Hello, Mindustry!");
                         }
+                        var key = cfg.enabled + "|" + cfg.gradientEnabled + "|" +
+                            cfg.gradientPrefix + "|" + cfg.gradientPostfix + "|" +
+                            cfg.reverseGradient + "|" + cfg.prefix + "|" +
+                            cfg.postfix + "|" + cfg.colors.join(",") + "|" + sample;
+                        if (key === lastPreviewKey) return;
+                        lastPreviewKey = key;
                         previewLbl.setText(getPreviewPlayerTag() + formatter.formatMessage(sample, cfg));
                     }
 
