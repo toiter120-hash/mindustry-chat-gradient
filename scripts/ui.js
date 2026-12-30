@@ -124,9 +124,9 @@ function buildEditorContent(root) {
                 swatchBtn.add(colorImg).size(72, 28).row();
                 swatchBtn.add("[lightgray]#" + hex).fontScale(0.8).padTop(3);
 
-                card.button(cons(function(b) {
-                    b.add(swatchBtn);
-                }), Styles.flatt, run(function() {
+                var swatchButton = new Button(Styles.flatt);
+                swatchButton.add(swatchBtn);
+                swatchButton.clicked(run(function() {
                     pickColor(hex, function(newHex) {
                         var updated = storage.getColors();
                         updated[i] = newHex;
@@ -135,7 +135,8 @@ function buildEditorContent(root) {
                         rebuildGradientBar();
                         refreshPreview();
                     });
-                })).size(84, 52).row();
+                }));
+                card.add(swatchButton).size(84, 52).row();
 
                 // Reorder & remove controls
                 card.table(cons(function(ctrl) {
@@ -152,7 +153,7 @@ function buildEditorContent(root) {
                             rebuildGradientBar();
                             refreshPreview();
                         }
-                    })).disabled(i === 0);
+                    })).get().setDisabled(i === 0);
 
                     ctrl.button(Icon.right, Styles.cleari, 16, run(function() {
                         var updated = storage.getColors();
@@ -165,7 +166,7 @@ function buildEditorContent(root) {
                             rebuildGradientBar();
                             refreshPreview();
                         }
-                    })).disabled(i === colors.length - 1);
+                    })).get().setDisabled(i === colors.length - 1);
 
                     ctrl.button(Icon.trash, Styles.cleari, 16, run(function() {
                         var updated = storage.getColors();
@@ -176,7 +177,7 @@ function buildEditorContent(root) {
                             rebuildGradientBar();
                             refreshPreview();
                         }
-                    })).disabled(colors.length <= 1);
+                    })).get().setDisabled(colors.length <= 1);
                 })).padTop(4);
 
                 swatchesTable.add(card).pad(4);
@@ -335,6 +336,18 @@ function boolc(fn) {
     return new Boolc({ get: fn });
 }
 
+function rebuildDialogBody() {
+    if (!editorDialog) return;
+    editorDialog.cont.clearChildren();
+    editorDialog.cont.pane(cons(function(p) {
+        p.margin(10);
+        var width = Math.min(580, Core.graphics.getWidth() / Scl.scl(1) - 60);
+        p.table(cons(function(inner) {
+            buildEditorContent(inner);
+        })).width(width);
+    })).grow();
+}
+
 /**
  * Opens the standalone Chat Gradient editor dialog (callable from Settings or /cg in chat).
  */
@@ -347,17 +360,6 @@ function openEditorDialog() {
             rebuildDialogBody();
             notifyRefresh();
         })).size(210, 64);
-    }
-
-    function rebuildDialogBody() {
-        editorDialog.cont.clearChildren();
-        editorDialog.cont.pane(cons(function(p) {
-            p.margin(10);
-            var width = Math.min(580, Core.graphics.getWidth() / Scl.scl(1) - 60);
-            p.table(cons(function(inner) {
-                buildEditorContent(inner);
-            })).width(width);
-        })).grow();
     }
 
     rebuildDialogBody();
