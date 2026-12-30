@@ -1,0 +1,10 @@
+{
+  name: "chat-gradient"
+  displayName: "[#FF4D6D]C[#FF8A5B]h[#FFD166]a[#06D6A0]t [#4CC9F0]G[#7B2CBF]r[#C77DFF]a[#FF4D6D]d[#FF8A5B]i[#FFD166]e[#06D6A0]n[#4CC9F0]t[]"
+  author: "toiter120-hash"
+  description: "Adds customizable chat prefix, postfix, and multi-color gradients with automatic 150-character limit protection. Type /cg in chat or open Settings -> Chat Gradient."
+  version: "1.0.0"
+  minGameVersion: "146"
+  hidden: true
+  repo: "toiter120-hash/mindustry-chat-gradient"
+}
